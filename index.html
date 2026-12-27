@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050c1c"><title>볼텍스 레이싱 월드투어</title>
+<meta name="description" content="세계 스무 도시를 달리는 3D 레이싱 게임. 차 20종, 월드투어 24경기.">
+<meta property="og:title" content="볼텍스 레이싱 월드투어"><meta property="og:description" content="세계 스무 도시를 달리는 3D 레이싱 게임"><meta property="og:image" content="https://racing.mathmckay.kr/cover.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#050914"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="assets/code/game.cb7a9e8a87.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 60 41"><path fill="currentColor" stroke="none" d="M0 1h13l12 25L47 1h13L26 40H19zM19 1h22L26 18z"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="guide" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q-.6 4-5 0l-2-2H9l-2 2q-4.4 4-5 0l1-5q1-6 5-6Z"/><path d="M6 11h4M8 9v4m7-1h.2m2-2h.2"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3h17v13H4"/><path fill="currentColor" stroke="none" d="M4 3h6v6.5H4zM15 3h6v6.5h-6zM10 9.5h5V16h-5z"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="turn" viewBox="0 0 30 24"><path d="M14 18C7 18 2 16 2 12c0-3 5-5 13-5s13 2 13 5c0 2-2 4-6 5M11 15l4 3-4 3"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="pauseicon" viewBox="0 0 24 24"><path stroke-width="3.7" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 0 6M4 4v6h6"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></symbol>
+<symbol id="pass" viewBox="0 0 24 24"><path d="M5 2.500h12q2 0 2 2v17H7q-2 0-2-2zM9 17.500h6"/><circle cx="12" cy="10" r="3.6"/><path d="M8.4 10h7.200M12 6.400q-2.6 3.6 0 7.2 2.6-3.6 0-7.2"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.1 2.9 2.2.9 2.8-1.3 1.6 1.6-1.3 2.8.9 2.2 2.9 1.1v2l-2.9 1.1-.9 2.2 1.3 2.8-1.6 1.6-2.8-1.3-2.2.9-1.1 2.900h-2l-1.1-2.9-2.2-.9-2.8 1.3-1.6-1.6 1.3-2.8-.9-2.200L1.8 15v-2l2.9-1.1.9-2.2-1.3-2.8 1.6-1.6 2.8 1.3 2.2-.9L12 2.800Z" transform="translate(.7 -.9) scale(.94)"/></symbol>
+<symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M3.2 11h6.500M14.3 11h6.500M12 14.400V21"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.500v15l12-7.500z"/></symbol>
+<symbol id="behind" viewBox="0 0 24 24"><path d="M4 5h16l-1.500 9h-13zM12 11v10m-4-4 4 4 4-4"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.500 6.500a4.500 4.500 0 0 1 6-2.500l-3 3 .5 2.500 2.500.5 3-3a4.500 4.500 0 0 1-6 5.500L8 22a2.500 2.500 0 0 1-4-3.500L14 9.500a4.500 4.500 0 0 1 .5-3Z" transform="translate(-1 -1)"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q-.6 4-5 0l-2-2H9l-2 2q-4.4 4-5 0l1-5q1-6 5-6Z"/><path d="M6 11h4M8 9v4m7-1h.200m2-2h.2"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="3D 레이싱 게임"></canvas>
+<main id="garage">
+ <div class="shade"></div>
+ <header><div id="brand" title="첫 화면으로"><svg><use href="#logo"/></svg><b>VORTEX</b><small>RACING</small></div>
+ <div class="icons"><button id="quest" aria-label="오늘의 도전"><svg><use href="#flag"/></svg><span>오늘의 도전</span> <output id="questCount">0/3</output></button><button id="shop" aria-label="부품 샵"><svg><use href="#wrench"/></svg><span>부품 샵</span><em id="shopNew">NEW</em> <output class="credit">0</output></button><button id="tuneOpen" aria-label="세부 튜닝"><svg><use href="#turn"/></svg><span>튜닝</span><em id="tuneNew">NEW</em></button><button id="soundRoom"><svg><use href="#note"/></svg>사운드</button><button id="settings"><svg><use href="#gear"/></svg>설정</button><button class="sound" aria-label="소리 켜기"><svg><use href="#silent"/></svg></button><button class="full" aria-label="전체 화면"><svg><use href="#expand"/></svg></button></div></header>
+ <section id="config">
+  <div class="title"><div class="category"><i></i><i></i><i></i> <span id="carClass"></span></div>
+  <h1 id="carName"></h1><p id="carDesc"></p></div>
+  <div class="tune">
+  <div class="rowLabel"><div id="lookTabs"><button data-look="paint" aria-pressed="true">컬러</button><button data-look="skin" aria-pressed="false">무늬<em>NEW</em></button><button id="decoOpen" aria-pressed="false">스티커<em id="decoNew">NEW</em></button></div><output id="paintname"></output></div>
+  <div id="colors"></div>
+  <p id="carHome"></p><div id="stats"></div>
+  <div class="opts"><button id="auto" aria-pressed="false">자동 가속 <i></i></button><button id="assist" aria-pressed="true">조향 보조 <i></i></button><button id="guideMode">길잡이 <output></output></button><button id="quality">그래픽 <output></output></button></div>
+  <div class="starts"><button id="tourStart" class="primary"><svg><use href="#flag"/></svg><span>월드투어<small class="playLeft"></small></span></button><button id="start"><svg><use href="#wheel"/></svg>자유 경기</button></div>
+  <div class="starts more"><button id="missionOpen"><svg><use href="#flag"/></svg>미션<em id="missionNew">NEW</em></button><button id="makerStart"><svg><use href="#wrench"/></svg>코스 만들기<em>NEW</em></button><button id="duoStart"><svg><use href="#pad"/></svg>둘이 달리기<em>NEW</em></button><button id="seasonOpen"><svg><use href="#flag"/></svg>내 팀<em id="seasonNew">NEW</em></button><button id="tuneOpen2" hidden><svg><use href="#turn"/></svg>튜닝<em>NEW</em></button></div></div>
+ </section>
+ <button id="carPrev" aria-label="이전 차량"><svg><use href="#left"/></svg></button><button id="carNext" aria-label="다음 차량"><svg><use href="#right"/></svg></button>
+ <div id="lineup" aria-label="자동차 고르기"></div>
+ <div id="rotate"><svg><use href="#turn"/></svg>드래그로 차량 회전</div>
+ <section id="course"><canvas id="route" width="248" height="154"></canvas>
+  <div><small id="courseNo"></small><button id="treasureOpen" aria-label="숨은 보물 지도">🪙 <output></output><em>NEW</em></button><b id="courseName"></b><div id="courseDetail"></div></div>
+  <button id="prev" aria-label="이전 코스"><svg><use href="#left"/></svg></button><button id="next" aria-label="다음 코스"><svg><use href="#right"/></svg></button>
+ </section>
+ <div class="quick"><kbd>←</kbd><kbd>→</kbd>조향 <kbd>↑</kbd>가속 <kbd>↓</kbd>제동 <kbd>Shift</kbd>드리프트 <kbd>Space</kbd>부스터</div>
+</main>
+<section id="missions" hidden aria-label="미션">
+ <header><button id="missionBack"><svg><use href="#left"/></svg>돌아가기</button><b>MISSIONS</b><span id="missionStars"></span><span class="money"><output class="credit">0</output> 크레딧</span></header>
+ <div id="missionList"></div>
+ <aside id="missionCard"><div class="mHead"><i id="missionIcon"></i><div><h2 id="missionName"></h2><small id="missionWhere"></small></div></div>
+  <p id="missionDesc"></p><ol id="missionGoals"></ol><p class="mBest"><span id="missionBest"></span><span id="missionCar"></span></p>
+  <button id="missionStart" class="primary">미션 시작</button><small id="missionGift"></small></aside>
+</section>
+<section id="shopRoom" hidden aria-label="부품 샵">
+ <header><button id="shopBack"><svg><use href="#left"/></svg>돌아가기</button><b>PARTS SHOP</b><span class="money"><output class="credit">0</output> 크레딧</span></header>
+ <div id="shopSlots"></div>
+ <aside id="shopSide"><div class="shopCar"><button id="shopPrev" aria-label="이전 차량"><svg><use href="#left"/></svg></button><b id="shopCar"></b><button id="shopNext" aria-label="다음 차량"><svg><use href="#right"/></svg></button></div><small id="shopTrack"></small>
+ <div id="shopStats"></div><div class="shopTools"><button id="shopOpen" aria-pressed="false">분해해서 보기</button><button id="shopAll">모든 차에 달기</button></div></aside>
+ <div id="shopShelf"><h2 id="shopName"></h2><p id="shopDesc"></p><div id="shopCards"></div><button id="shopBuy" class="primary"></button></div>
+</section>
+<section id="decoRoom" hidden aria-label="꾸미기 공방">
+ <header><button id="decoBack"><svg><use href="#left"/></svg>돌아가기</button><b>DECAL STUDIO</b><span class="money"><output class="credit">0</output> 크레딧</span></header>
+ <div id="decoShelf"><h3>스티커 고르기</h3><div id="decoArts"></div><h3>새 스티커 색</h3><div id="decoPaint" class="decoChips"></div></div>
+ <aside id="decoSide"><div class="shopCar"><button id="decoPrev" aria-label="이전 차량"><svg><use href="#left"/></svg></button><b id="decoCar"></b><button id="decoNext" aria-label="다음 차량"><svg><use href="#right"/></svg></button></div>
+  <div id="decoViews" class="segment"><button data-view="front">앞</button><button data-view="side">옆</button><button data-view="back">뒤</button><button data-view="top">위</button></div>
+  <p id="decoCount"></p>
+  <div id="decoEdit" hidden><h3 id="decoName"></h3><div id="decoColors" class="decoChips"></div>
+   <label class="decoRange"><span>크기</span><input id="decoSize" type="range" min="40" max="260" step="5"></label>
+   <label class="decoRange"><span>돌리기</span><input id="decoTurn" type="range" min="-180" max="180" step="5"></label>
+   <div class="decoBtns"><button id="decoBoth" aria-pressed="true">양쪽 똑같이</button><button id="decoDel">이 스티커 지우기</button></div></div>
+  <label class="decoRange"><span>내 번호</span><input id="decoNum" inputmode="numeric" maxlength="2" placeholder="7" autocomplete="off"></label>
+  <div class="decoBtns"><button id="decoClear">모두 지우기</button><button id="decoParts">휠·네온은 부품 샵</button></div></aside>
+ <div id="decoFoot"><p id="decoTip"></p><button id="decoBuy" class="primary" hidden></button></div>
+</section>
+<section id="maker" hidden aria-label="코스 만들기">
+ <header><button id="makerBack"><svg><use href="#left"/></svg>차고</button><b>COURSE MAKER</b><span id="makerStat"></span></header>
+ <div class="mkMain">
+  <div class="mkBoard"><canvas id="makerCanvas"></canvas>
+   <div id="mkTools"><button data-tool="move" aria-pressed="true">점 옮기기</button><button data-tool="jump" aria-pressed="false">점프대</button><button data-tool="tunnel" aria-pressed="false">터널</button><button id="mkDel">고른 점 지우기</button></div>
+   <p id="makerTip">점을 끌어 길 모양을 바꿔요. 길을 누르면 점이 더해져요.</p></div>
+  <aside class="mkSide">
+   <label class="mkName"><span>코스 이름</span><input id="mkName" maxlength="12" autocomplete="off"></label>
+   <div class="setRow"><span>배경 도시</span><select id="mkLook"></select></div>
+   <div class="setRow"><span>길 폭</span><div id="mkWidth" class="segment three"></div></div>
+   <div class="setRow"><span>코너 기울기</span><div id="mkBank" class="segment three"></div></div>
+   <div class="setRow"><span>고른 점 높이</span><input id="mkHeight" type="range" min="0" max="30" step="1"><output id="mkHeightText"></output></div>
+   <div class="mkBtns"><button id="mkFix">부드럽게 펴기</button><button id="mkReset">처음 모양</button><button id="mkSave">저장</button><button id="mkNew">새 코스</button></div>
+   <h3>내 코스 <em id="mkCount"></em></h3><div id="mkList"></div>
+   <h3>코드로 나누기</h3><textarea id="mkCode" rows="3" spellcheck="false" placeholder="친구에게 받은 코드를 여기에 붙여 넣으세요"></textarea>
+   <div class="mkBtns"><button id="mkCopy">내 코스를 코드로</button><button id="mkPaste">코드 불러오기</button></div>
+   <h3>달려 보기</h3>
+   <div class="setRow"><span>상대 차</span><div id="mkRivals" class="segment"></div></div>
+   <div class="setRow"><span>실력</span><div id="mkLevel" class="segment"></div></div>
+   <div class="setRow"><span>바퀴</span><div id="mkLaps" class="segment"></div></div>
+   <button id="mkGo" class="primary"><svg><use href="#flag"/></svg>달려 보기</button>
+  </aside>
+ </div>
+</section>
+<section id="tour" hidden aria-label="월드투어">
+ <header><button id="tourBack"><svg><use href="#left"/></svg>차고</button><b>WORLD TOUR</b><output id="tourStars"></output><output class="playLeft"></output>
+ <div class="icons"><button id="tourPass"><svg><use href="#pass"/></svg><span>여권</span> <output></output></button><button id="tourCar"><img id="tourCarPic" alt=""><span id="tourCarName"></span></button><button id="tourShop"><svg><use href="#wrench"/></svg>부품 샵 <output class="credit">0</output></button><button class="sound" aria-label="소리 켜기"><svg><use href="#silent"/></svg></button></div></header>
+ <div class="map"><svg id="tourMap" viewBox="0 -10 1000 480"></svg></div>
+ <div id="tourSide"><img id="cityPic" alt=""><div><small id="cityNo"></small><h2 id="cityName"></h2><p id="cityCourse"></p><p id="cityLock"></p><div id="cityEvents"></div></div></div>
+</section>
+<div id="introCard" hidden><i class="bar"></i><i class="bar low"></i><div class="say city"><small id="introCity"></small><b id="introTrack"></b><span id="introEn"></span></div><div class="say car"><span id="introCar"></span></div><em>아무 키나 누르면 건너뛰기</em></div>
+<div id="hud" hidden>
+ <div id="timebox"><div class="lap"><span id="lapText"></span></div><div id="timer">00:00.0</div><small id="bestTime"></small></div>
+ <div id="tourGoal"></div>
+ <div id="rallyHud" hidden><div id="rallyTrack"><span id="rallyBar"></span></div><small id="rallyInfo"></small><div id="noteCard"><b id="noteIcon"></b><span id="noteText"></span></div></div><div id="dragHud" hidden><div id="dragTree"><i></i><i></i><i></i><i></i></div><b id="dragScore"></b><div id="dragRev"><span id="dragNeedle"></span><i></i></div><div id="dragInfo"><b id="dragGear">N</b><span id="dragDist"></span></div><p id="dragJudge"></p><button id="dragShift">출발 · 변속 ↑</button></div><div id="sectorCard"><small id="secName"></small><b id="secDelta"></b><span id="secTime"></span></div>
+ <div id="tyreHud" hidden><div id="tyreCar"><i></i><i></i><i></i><i></i><b id="tyreKind">S</b></div><div><small>타이어</small><span id="tyreLeft">100%</span></div><button id="pitPlan">피트 (T)</button></div>
+ <div id="duoHud" hidden><div id="duo1" class="duoBox"><b>1P</b><span class="pos"></span><span class="lap"></span><span class="spdBox"><span class="spd"></span><small>km/h</small></span><i class="bst"><i></i></i><em class="msg"></em></div>
+  <div id="duo2" class="duoBox"><b>2P</b><span class="pos"></span><span class="lap"></span><span class="spdBox"><span class="spd"></span><small>km/h</small></span><i class="bst"><i></i></i><em class="msg"></em></div><div id="duoCount"></div></div>
+ <div id="guideCard"><i></i><div><b></b><span></span></div></div>
+ <div id="talk" aria-live="polite"><i></i><div><b></b><span></span></div></div>
+ <div id="rank" hidden><b></b><span></span></div>
+ <ol id="board" hidden></ol>
+ <div id="progress"><i></i></div>
+ <div class="icons"><button id="lookBack" data-key="back" aria-label="뒤 보기"><svg><use href="#behind"/></svg></button><button id="camera" aria-label="시점 변경"><svg><use href="#cam"/></svg></button><button class="sound" aria-label="소리 켜기"><svg><use href="#silent"/></svg></button><button id="pause" aria-label="일시 정지"><svg><use href="#pauseicon"/></svg></button></div>
+ <canvas id="map" width="328" height="222"></canvas>
+ <div id="info"></div>
+ <div id="score"></div><div id="count"></div>
+ <div id="speedbox"><div><em id="gearNo">1</em> <b id="speed">0</b> <span>km/h</span></div>
+ <div id="charge"><i></i></div><div class="boostLabel"><svg><use href="#bolt"/></svg> BOOST <output id="pct"></output></div></div>
+ <div id="touch">
+  <div class="steer"><button data-key="left" aria-label="좌회전"><svg><use href="#left"/></svg></button><button data-key="right" aria-label="우회전"><svg><use href="#right"/></svg></button></div>
+  <div class="pedals"><button data-key="boost"><svg><use href="#bolt"/></svg>부스터</button><button data-key="drift">드리프트</button><button data-key="down">제동</button><button data-key="up">가속</button></div>
+ </div>
+ <div class="quick" id="keys" aria-label="조작 키">
+  <div class="arrows"><kbd data-k="up">↑<small>가속</small></kbd><kbd data-k="left">←<small>왼쪽</small></kbd><kbd data-k="down">↓<small>제동</small></kbd><kbd data-k="right">→<small>오른쪽</small></kbd></div>
+  <div class="more"><div><kbd data-k="drift">Shift<small>드리프트</small></kbd><kbd data-k="boost">Space<small>부스터</small></kbd></div><div><kbd>C<small>시점</small></kbd><kbd data-k="back">Q<small>뒤 보기</small></kbd><kbd>R<small>복귀</small></kbd><kbd>Esc<small>정지</small></kbd></div></div>
+ </div>
+</div>
+<div id="goal" hidden><canvas></canvas><div><small>FINISH</small><b></b></div></div>
+<section id="hlView" hidden aria-label="하이라이트 영상"><i class="bar top"></i><i class="bar bottom"></i><div id="hlCard"><b></b><span></span></div><div id="hlEnd"><b>VORTEX RACING</b><span></span></div><em id="hlRec" hidden>● 녹화 중</em><u id="hlProg"><i></i></u><button id="hlStop">그만 보기</button></section>
+<section id="replay" hidden aria-label="하이라이트 다시 보기"><b><i></i>REPLAY</b><button id="photoGo3">사진</button><button id="replaySkip">건너뛰기<svg><use href="#right"/></svg></button></section>
+<section id="photo" hidden aria-label="사진 모드"><div id="photoPad"></div><div id="photoMark" hidden></div><i id="photoFlash"></i>
+ <header><b>PHOTO</b><span>끌어서 돌리기 · 휠·두 손가락으로 가까이/멀리 · H 조작판 숨기기</span><button id="photoBareBtn">숨기기</button></header>
+ <footer><div id="photoFilters"></div><div class="photoRow"><label>줌<input id="photoZoom" type="range" min="18" max="95"></label><label>기울기<input id="photoRoll" type="range" min="-40" max="40"></label><button id="photoFocus">초점 흐림</button><button id="photoHide">내 차 숨기기</button><button id="photoLogo">로고 넣기</button></div>
+ <div class="photoRow"><button id="photoHome">처음 자리</button><button id="photoAlbum">앨범</button><button id="photoShot" class="primary">찍기 (Enter)</button><button id="photoExit">나가기 (Esc)</button></div></footer></section>
+<section id="title" hidden aria-label="첫 화면">
+ <div class="logo"><svg viewBox="0 0 60 41"><use href="#logo"/></svg><b>VORTEX</b><i>RACING</i><small>WORLD TOUR</small></div>
+ <div class="titleMenu"><button id="titleGo" class="primary"><svg><use href="#flag"/></svg>시작하기</button><button id="titleFilm"><svg><use href="#play"/></svg>인트로 영상</button><button id="titleSet"><svg><use href="#gear"/></svg>설정</button><button id="titleAlbum">사진 앨범</button><button id="titleQuit" hidden>게임 끝내기</button></div>
+ <a id="winApp" class="winApp" href="https://github.com/kimhk35/vortex-racing-download/releases/latest/download/VortexRacing-Setup.exe" hidden><svg><use href="#pad"/></svg>윈도우 앱 받기<em>NEW</em></a>
+</section>
+<section id="cinema" hidden aria-label="인트로 영상"><video id="film" playsinline preload="none"></video><button id="skip">건너뛰기<svg><use href="#right"/></svg></button></section>
+<section id="party" hidden aria-label="월드투어 시상식">
+ <div class="partyTop"><small>WORLD CHAMPION <output id="partyStars"></output></small><h2>월드투어 챔피언</h2></div>
+ <div class="partyLow"><div id="partyCard"></div><div><button id="partyPass">여권 보기</button><button id="partyEnd" class="primary">지도로 돌아가기</button></div></div>
+</section>
+<div id="toast" popover="manual" role="status"></div>
+<dialog id="modal">
+ <div id="passportPage" hidden><div class="passTop"><img id="passCar" alt=""><div><small>RACING PASSPORT</small><h2>레이싱 여권</h2><div id="passInfo"></div></div></div><div id="stamps"></div><div class="passLow"><button id="partyAgain">시상식 다시 보기</button><button id="closePass" class="primary">여권 덮기</button></div></div>
+ <div id="albumPage" hidden><small>ALBUM</small><h2>사진 앨범 <em id="albumCount"></em></h2><div id="albumGrid"></div><div id="albumBig" hidden><img alt="찍은 사진"><div class="photoRow"><button id="albumSave" class="primary">내려받기</button><button id="albumDel">지우기</button><button id="albumBack">목록으로</button></div></div><button id="albumClose">닫기</button></div>
+ <div id="questPage" hidden><small>CHALLENGE</small><h2>오늘의 도전</h2><div id="questList"></div><p id="questBonus"></p><h3>배지 <em id="badgeCount"></em></h3><div id="badgeGrid"></div><button id="questClose">닫기</button></div>
+ <div id="settingsPage" hidden><small>SETTINGS</small><h2>설정</h2>
+ <label class="slide"><span>음악 크기</span><input id="vol-music" type="range" min="0" max="100" step="5"><output id="volText-music"></output></label>
+ <label class="slide"><span>효과음 크기</span><input id="vol-fx" type="range" min="0" max="100" step="5"><output id="volText-fx"></output></label>
+ <div class="setRow"><span>그래픽</span><div id="setGraphics" class="segment"></div></div>
+ <div class="opts"><button id="setShake" aria-pressed="true">화면 흔들림·느린 화면 <i></i></button><button id="setRumble" aria-pressed="true">패드 진동 <i></i></button><button id="setIntro" aria-pressed="true">경기 전 소개 장면 <i></i></button><button id="setSector" aria-pressed="true">구간 기록 <i></i></button><button id="setCodriver" aria-pressed="true">코드라이버 목소리 <i></i></button></div>
+ <div class="setRow"><span><svg><use href="#pad"/></svg>게임 패드</span><output id="padState"></output></div>
+ <div class="setMore"><button id="help"><svg><use href="#guide"/></svg>조작법</button><button id="seeFilm"><svg><use href="#play"/></svg>인트로 영상</button></div>
+ <button id="installApp" hidden><svg><use href="#pad"/></svg>이 기기에 앱으로 설치</button>
+ <a id="winApp2" class="winApp" href="https://github.com/kimhk35/vortex-racing-download/releases/latest/download/VortexRacing-Setup.exe" hidden><svg><use href="#pad"/></svg>윈도우 앱 받기 (106 MB)<em>NEW</em></a>
+ <p id="versionText"></p>
+ <button id="closeSettings" class="primary">확인</button></div>
+ <div id="lockPage" hidden><small>SEE YOU TOMORROW</small><h2>오늘은 여기까지!</h2><p>하루 20분을 다 썼어요. 별과 상금은 모두 저장했어요. 내일 또 만나요!</p><p><strong id="reopen"></strong></p><button id="closeLock" class="primary">확인</button></div>
+ <div id="guidePage"><small>DRIVING GUIDE</small><h2>조작법</h2>
+ <div class="guideList">
+ <div>좌우 조향<span>← → &nbsp; / &nbsp; A D</span></div><div>가속과 제동<span>↑ ↓ &nbsp; / &nbsp; W S</span></div>
+ <div>드리프트<span>SHIFT &nbsp; / &nbsp; ↑ + ↓</span></div><div>부스터<span>SPACE</span></div>
+ <div>시점 변경<span>C</span></div><div>뒤 보기(누르는 동안)<span>Q</span></div><div>차량 복귀와 일시 정지<span>R &nbsp; / &nbsp; ESC</span></div></div>
+ <p><strong>게임 패드</strong> 왼쪽 스틱 조향, RT 가속, LT 제동, A 부스터, X 또는 RB 드리프트, Y 시점, LB 뒤 보기, START 정지, BACK 트랙 복귀, 오른쪽 스틱 누르기(R3) 피트 예약(내구 레이스)</p>
+ <p>휴대폰에서는 화면 버튼을 동시에 누를 수 있습니다. 제동을 길게 누르면 후진합니다.</p>
+ <p><strong>운전석 시점</strong> 시점 변경을 누르면 앞 유리창 너머로 달려요. 왼쪽 아래에 클러치, 브레이크, 가속 페달이, 오른쪽에 변속 레버가 보입니다. 변속은 자동입니다.</p>
+ <p><strong>코너</strong> 노란 화살표 표지판이 보이면 미리 제동하세요. 너무 빠르면 바깥으로 밀려 벽에 부딪히고 속도를 크게 잃습니다.</p>
+ <p><strong>드리프트 팁</strong> 시속 40km 이상에서 방향키와 드리프트를 함께 누르세요. 가속과 제동을 같이 밟으며 꺾어도 드리프트가 됩니다. 차체가 옆으로 흐르면 드리프트를 놓고 반대로 살짝 꺾으세요. 드리프트를 유지하면 부스터가 빨리 충전됩니다.</p>
+ <p><strong>미니 터보</strong> 드리프트를 오래 유지하면 불꽃이 파랑, 주황, 보라로 바뀝니다. 드리프트 키(또는 제동)를 놓으면 바로 가속하며, 보라가 가장 강합니다.</p>
+ <p><strong>슬립스트림</strong> 앞차 바로 뒤에 붙으면 공기 저항이 줄어 더 빨라집니다. 속도가 붙으면 옆으로 빠져나와 추월하세요.</p>
+<p><strong>로켓 출발</strong> 출발 숫자 1이 보일 때 가속을 누르고 계세요. GO에 가까울수록 더 세게 튀어 나갑니다. 너무 일찍 누르면 보통으로 출발합니다.</p>
+ <p><strong>아슬아슬 추월</strong> 부딪히지 않고 바로 옆으로 제치면 부스터가 조금 찹니다. 연달아 제치면 더 많이 찹니다.</p>
+ <p><strong>부품 샵</strong> 경기에서 받은 크레딧으로 부품을 사요. 한 번 산 부품은 모든 차에 달 수 있어요. 타임어택은 공정한 기록을 위해 순정 성능으로 달립니다.</p>
+ <p><strong>가속 발판</strong> 도로 위 빛나는 화살표를 밟으면 순간 가속합니다.</p>
+ <p class="credit2">인트로 영상의 그림 일부와 목소리는 AI(OpenAI)로 만들었습니다.</p>
+ <button id="closeGuide" class="primary">확인</button></div>
+ <div id="duoPage" hidden><small>TWO PLAYERS</small><h2>둘이 한 화면</h2>
+  <p class="duoTip">한 컴퓨터에서 두 사람이 함께 달려요. 화면이 위·아래로 나뉘어요.</p>
+  <div class="duoGrid"><div class="duoP one"><b>1P · 위 화면</b><span id="duoCar1"></span><small>W A S D 운전<br>왼쪽 Shift 드리프트 · Space 부스터</small></div>
+  <div class="duoP two"><b>2P · 아래 화면</b><div class="duoPick"><button id="duoPrev" aria-label="2P 이전 차"><svg><use href="#left"/></svg></button><span id="duoCar2"></span><button id="duoNext" aria-label="2P 다음 차"><svg><use href="#right"/></svg></button></div><small>화살표 운전 · 게임 패드도 돼요<br>오른쪽 Shift 드리프트 · Enter 부스터</small></div></div>
+  <div class="setRow"><span>코스</span><div class="duoPick wide"><button id="duoTPrev" aria-label="이전 코스"><svg><use href="#left"/></svg></button><span id="duoTrack"></span><button id="duoTNext" aria-label="다음 코스"><svg><use href="#right"/></svg></button></div></div>
+  <div class="setRow"><span>상대 차</span><div id="duoRivals" class="segment"></div></div>
+  <div class="setRow"><span>바퀴</span><div id="duoLaps" class="segment"></div></div>
+  <div class="setRow" id="duoLevelRow"><span>상대 실력</span><div id="duoLevel" class="segment"></div></div>
+  <p class="duoNote">두 차 모두 기본 부품으로 달리고 상금은 없어요. 둘이 달릴 때는 빛 번짐 효과를 빼고 그려요. Esc 키로 잠깐 멈춰요.</p>
+  <div class="duoRow"><button id="duoClose">닫기</button><button id="duoGo" class="primary"><svg><use href="#flag"/></svg>출발</button></div>
+ </div>
+ <div id="eventPage" hidden><small>RACE SELECT</small><h2>경기 선택 <span id="eventCourse"></span></h2>
+ <div id="events"></div><div id="levels"></div><p id="levelText"></p><div class="viewRow" id="wxRow"><span>날씨<small id="wxOdds"></small></span><div id="wxs" class="segment"></div></div><div class="viewRow" id="tyreRow" hidden><span>출발 타이어<em>NEW</em></span><div id="tyres" class="segment three"></div></div><p id="tyreText" class="tyreNote" hidden></p><div id="rallyRow" hidden><div class="viewRow"><span>랠리</span><div id="rallyPick" class="segment"></div></div><p id="rallyText" class="tyreNote"></p><p class="tyreNote">스테이지 3개를 이어 달려 합계 시간으로 별을 받아요. 옆자리 코드라이버가 앞 코너를 미리 읽어 줘요(숫자가 클수록 급한 코너, 1 완만 ~ 6 머리핀).</p></div><div id="dragRow" hidden><p id="dragFoe"></p><p id="dragBest"></p><div class="viewRow"><span>판 수</span><div id="dragBo" class="segment"></div></div><p class="tyreNote">초록 불에 ↑로 출발(너무 빠르면 부정 출발), 회전수 막대가 초록일 때 ↑(또는 Space·화면 단추)로 변속해요.</p></div><div class="viewRow" id="ghostRow" hidden><span>유령 코드<em>NEW</em></span><div class="segment three"><button id="ghostCopy">내 유령 복사</button><button id="ghostPaste">친구 코드 넣기</button><button id="ghostDrop">친구 유령 빼기</button></div><small id="ghostInfo"></small><textarea id="ghostCode" rows="2" spellcheck="false" hidden></textarea></div><div class="viewRow"><span>시점</span><div id="views" class="segment"></div></div>
+ <button id="go" class="primary">출발</button><button id="closeEvent">차고로 돌아가기</button></div>
+ <div id="soundPage" hidden><small>SOUND ROOM</small><h2>사운드</h2><div id="songs"></div><h3>효과음</h3><div id="effects"></div><button id="closeSound" class="primary">확인</button></div>
+ <div id="talkPage" hidden><small id="talkWhere"></small><h2 id="talkName"></h2><div id="talkPic"></div><p id="talkText"></p><p id="talkCar"></p><button id="talkGo" class="primary">대결 시작</button><button id="talkBack">다음에 하기</button></div>
+ <div id="teamPage" hidden><small>MY TEAM</small><h2>내 팀 만들기</h2><div id="teamPreview" class="teamBadge"></div><label class="teamLabel">팀 이름 <input id="teamName" maxlength="14" placeholder="블루 볼트 레이싱"></label><p class="tuneNote">팀 색</p><div id="teamCols" class="teamCols"></div><p class="tuneNote">문장 — 시즌 경기에서 내 차 양옆에 붙어요</p><div id="teamMarks"></div><div class="tuneBtns"><button id="teamBack">돌아가기</button><button id="teamMake" class="primary">팀 만들기</button></div></div>
+ <div id="seasonPage" hidden><small>SEASON</small><h2>내 팀 시즌</h2><div class="seasonTop"><div id="seasonBadge" class="teamBadge"></div><button id="teamEdit">팀 바꾸기</button></div><p id="seasonHead" class="tuneHead"></p><div id="sponsorBox"></div><div class="seasonCols"><ol id="seasonCal"></ol><div id="seasonTable"></div></div><p id="seasonTrophies" class="tuneNote"></p><button id="seasonGo" class="primary"></button><button id="seasonClose">닫기</button></div>
+ <div id="treasurePage" hidden><small>TREASURE</small><h2>숨은 보물</h2><p class="tuneHead">모은 금빛 토큰 <b id="treasureSum"></b></p><p class="tuneNote">코스마다 5개씩 길 가장자리와 점프 위에 숨어 있어요. 어느 경기에서든 지나가면 주워요(둘이 달리기·내 코스 빼고). 점선 동그라미는 대략의 자리예요. 코스를 누르면 그 코스로 바뀌어요.</p><div id="treasureGifts"></div><div id="treasureList"></div><button id="treasureClose">닫기</button></div>
+ <div id="tunePage" hidden><small>TUNING</small><h2>세부 튜닝</h2><p class="tuneHead"><b id="tuneCar"></b> · <span id="tuneTrack"></span><button id="tuneOwn" aria-pressed="false">이 코스만 따로 <i></i></button></p><div id="tuneKnobs"></div><div id="tuneStats"></div><p class="tuneNote">공짜로 몇 번이든 바꿔요. 하나가 좋아지면 다른 하나가 나빠져요. 타임어택·둘이 달리기에서는 쓰지 않아요.</p><div class="tuneBtns"><button id="tuneAdvice">이 코스 추천값</button><button id="tuneReset">처음으로</button><button id="tuneTest" class="primary">시험 주행 (1바퀴)</button></div><button id="tuneClose">닫기</button></div>
+ <div id="coachPage" hidden><small>COACH</small><h2>운전 코치</h2><div id="coachMap"></div><ol id="coachTips"></ol><p id="coachIdeal"></p><button id="coachBack" class="primary">결과로 돌아가기</button></div>
+ <div id="hlPage" hidden><small>HIGHLIGHT</small><h2>하이라이트 영상</h2><p id="hlInfo"></p><ol id="hlClips"></ol>
+ <div class="viewRow"><span>배경 음악</span><select id="hlSong"></select></div><p id="hlDone" hidden></p>
+ <button id="hlPlay" class="primary"><svg><use href="#play"/></svg>보기</button><button id="hlSave">영상 저장</button><button id="hlBack">결과로 돌아가기</button></div>
+ <div id="paused" hidden><small>PAUSED</small><h2>일시 정지</h2>
+ <button id="resume" class="primary">이어서 주행</button><button id="musicToggle"></button><button id="photoGo">사진 모드 (F)</button><button id="returnCar">트랙 중앙으로 복귀</button><button class="again">처음부터 다시</button><button class="quit">차고로 돌아가기</button></div>
+ <div id="finished" hidden><small id="badge">FINISH</small><h2 id="finishTitle"></h2><div id="tourResult" hidden></div><div id="results"></div><ol id="standings"></ol><button id="nextRound" class="primary">다음 경기</button><button class="again primary">다시 주행</button><button id="coachGo" hidden>운전 코치<em>NEW</em></button><button id="hlGo" hidden><svg><use href="#play"/></svg>하이라이트 영상<em>NEW</em></button><button id="replayGo" hidden>결승 다시 보기</button><button id="photoGo2">사진 모드</button><button class="quit">차고로 돌아가기</button></div>
+</dialog>
+<div id="load"><div><svg><use href="#logo"/></svg> VORTEX</div><span id="loadText"></span></div>
+<script src="assets/code/game.385a487b6b.js"></script>
+</body></html>
